@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="./assets/images/logo-small.svg" alt="Typing Speed Test Logo">
+      <div class="logo-text">
+        <span class="logo-title">Typing Speed Test</span>
+        <span class="logo-slogan">Type as fast as you can in 60 seconds</span>
+      </div>
+    </div>
+    <div class="personal-best">
+      <img src="./assets/images/icon-personal-best.svg" alt="">
+      Personal best: <span id="personal-best">--</span> WPM
+    </div>
+  </header>
+
+  <main>
+    <div class="stats-bar">
+      <div class="stats">
+        <span>WPM: <strong id="wpm-display">0</strong></span>
+        <span>Accuracy: <strong id="accuracy-display">100%</strong></span>
+        <span>Time: <strong id="time-display">1:00</strong></span>
+      </div>
+
+      <div class="controls">
+        <div class="difficulty-group">
+          <span>Difficulty:</span>
+          <button class="active" data-difficulty="easy">Easy</button>
+          <button data-difficulty="medium">Medium</button>
+          <button data-difficulty="hard">Hard</button>
+        </div>
+
+        <div class="category-group">
+          <span>Category:</span>
+          <button class="active" data-category="standard">Standard</button>
+          <button data-category="quotes">Quotes</button>
+          <button data-category="code">Code</button>
+        </div>
+
+        <div class="mode-group">
+          <span>Mode:</span>
+          <button class="active" data-mode="timed">Timed</button>
+          <button data-mode="passage">Passage</button>
+        </div>
+
+        <div class="duration-group">
+          <span>Duration:</span>
+          <button class="active" data-duration="60">60s</button>
+          <button data-duration="15">15s</button>
+          <button data-duration="30">30s</button>
+          <button data-duration="120">120s</button>
+        </div>
+
+        <div class="mobile-controls">
+          <select id="difficulty-select">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <select id="category-select">
+            <option value="standard">Standard</option>
+            <option value="quotes">Quotes</option>
+            <option value="code">Code</option>
+          </select>
+          <select id="mode-select">
+            <option value="timed">Timed</option>
+            <option value="passage">Passage</option>
+          </select>
+          <select id="duration-select">
+            <option value="60">60s</option>
+            <option value="15">15s</option>
+            <option value="30">30s</option>
+            <option value="120">120s</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="typing-area">
+      <div class="start-overlay" id="start-overlay">
+        <button id="start-btn">Start Typing Test</button>
+        <p>Or click the text and start typing</p>
+      </div>
+      <div id="passage"></div>
+      <textarea id="hidden-input" class="hidden-input" autocomplete="off" spellcheck="false"></textarea>
+    </div>
+
+    <button id="restart-btn">
+      <img src="./assets/images/icon-restart.svg" alt=""> Restart Test
+    </button>
+
+    <!-- Results Card -->
+    <div class="results-card hidden" id="results-card">
+      <img src="./assets/images/icon-completed.svg" alt="" id="results-icon">
+      <h2 id="results-title">Test Complete!</h2>
+      <p id="results-message">Solid run. Keep pushing to beat your high score.</p>
+      <p>WPM: <strong id="result-wpm">0</strong></p>
+      <p>Accuracy: <strong id="result-accuracy">0%</strong></p>
+      <p>Characters: <strong id="result-chars">0/0</strong></p>
+      <button id="go-again-btn">
+        Go Again <img src="./assets/images/icon-restart.svg" alt="">
+      </button>
+      <div class="share-section">
+        <button id="download-btn"><i class="fa-solid fa-cloud-arrow-down"></i> Download Card</button>
+        <div class="share-buttons">
+          <button class="share-social" id="share-twitter" ><i class="fa-brands fa-x-twitter"></i> Twitter</button>
+          <button class="share-social" id="share-telegram"><i class="fa-brands fa-telegram"></i> Telegram</button>
+          <button class="share-social" id="share-facebook"><i class="fa-brands fa-facebook-f"></i> Facebook</button>
+          <button class="share-social" id="share-native"><i class="fa-solid fa-share"></i> Share</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section" id="history-section">
+      <div class="history-header">
+        <h3>Your History</h3>
+        <button id="clear-history-btn">Clear History</button>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </div>
+
+    <!-- Keyboard Heatmap -->
+    <div class="heatmap-section" id="heatmap-section">
+      <div class="heatmap-header">
+        <h3>Keyboard Heatmap</h3>
+        <div class="heatmap-legend">
+          <span class="legend-item"><span class="legend-dot low"></span>Few errors</span>
+          <span class="legend-item"><span class="legend-dot mid"></span>Some errors</span>
+          <span class="legend-item"><span class="legend-dot high"></span>Many errors</span>
+        </div>
+      </div>
+      <div class="keyboard" id="keyboard"></div>
+    </div>
+
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Yakubu Rafik</a>.
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
